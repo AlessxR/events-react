@@ -15,3 +15,11 @@ export const registerSchema = z.object({
         .min(2, { message: 'Имя минимум 2 символа!' })
         .max(100),
 });
+
+export const loginSchema = z.object({
+    email: emailFiled,
+    password: z.string().min(1, { message: 'Пароль обязателен!' }),
+});
+
+export type RegisterInput = z.infer<typeof registerSchema>;
+export type LoginInput = z.infer<typeof loginSchema>;
