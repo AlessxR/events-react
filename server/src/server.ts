@@ -8,6 +8,14 @@ import { AppDataSourse } from './db/data-source';
 
 const app = fastify({ logger: true }); // logs for debbug
 
+app.decorate('authenticate', async function authenticate(request, reply) {
+    try {
+        await request.jwtVerify();
+    } catch (error) {
+        reply.code(401).send({ message: 'Unanthorized' });
+    }
+});
+
 const start = async () => {
     try {
         validateEnv();
