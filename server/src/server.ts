@@ -5,6 +5,7 @@ import 'dotenv/config';
 import 'reflect-metadata';
 import { validateEnv, env } from '../config/env';
 import { AppDataSourse } from './db/data-source';
+import { authRoutes } from './modules/auth/auth.routes';
 
 const app = fastify({ logger: true }); // logs for debbug
 
@@ -29,6 +30,8 @@ const start = async () => {
         await app.register(fastifyJwt, {
             secret: env.jwtSecret,
         });
+
+        await app.register(authRoutes, { prefix: '/auth' });
 
         await AppDataSourse.initialize(); // initalise to db
         app.log.info('database connected!');
