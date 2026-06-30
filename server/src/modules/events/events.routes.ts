@@ -207,4 +207,37 @@ export const eventsRoutes: FastifyPluginAsync = async (app) => {
             });
         },
     );
+
+    app.delete<{ Params: EventParams }>(
+        '/:id/join',
+        { preHandler: [app.authenticate] },
+        async (request, reply) => {
+            const event = await eventRepository.findOne({
+                where: { id: request.params.id },
+            });
+
+            if (!event) {
+                return reply.code(404).send({ message: 'Событие не найдено.' });
+            }
+
+            const existingParticipation = await participantsRepository.findOne({
+                where: {
+                    eventId: event.id,
+                    userId: request.user.sub,
+                },
+            });
+
+            if (!existingParticipation) {
+                return reply.code(400).send({
+                    message: 'Вы уже присоединились к событию!',
+                });
+            }
+
+            await participantsRepository.delete({
+                id: existingParticipation.id,
+            });
+
+            return reply.code(204).send();
+        },
+    );
 };
