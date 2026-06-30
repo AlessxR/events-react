@@ -94,4 +94,31 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
             },
         });
     });
+
+    app.get(
+        '/me',
+        { preHandler: [app.authenticate] },
+        async (request, reply) => {
+            const userId = request.user.sub;
+            const user = await userRepository.findOne({
+                where: {
+                    id: userId,
+                },
+            });
+
+            if (!user) {
+                return reply.code(404).send({
+                    message: 'Пользователь не найден',
+                });
+            }
+
+            return reply.send({
+                id: user.id,
+                email: user.email,
+                name: user.name,
+                createdAt: user.createdAt,
+                updatedAt: user.updatedAt,
+            });
+        },
+    );
 };
