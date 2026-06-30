@@ -6,6 +6,7 @@ import 'reflect-metadata';
 import { validateEnv, env } from '../config/env';
 import { AppDataSourse } from './db/data-source';
 import { authRoutes } from './modules/auth/auth.routes';
+import { eventsRoutes } from './modules/events/events.routes';
 
 const app = fastify({ logger: true }); // logs for debbug
 
@@ -31,7 +32,8 @@ const start = async () => {
             secret: env.jwtSecret,
         });
 
-        await app.register(authRoutes, { prefix: '/auth' });
+        await app.register(authRoutes, { prefix: '/auth' }); // register plugin for auth
+        await app.register(eventsRoutes, { prefix: '/events' }); 
 
         await AppDataSourse.initialize(); // initalise to db
         app.log.info('database connected!');
