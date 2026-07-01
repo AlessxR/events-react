@@ -4,6 +4,7 @@ import RootRedirect from './router/root-redirect';
 import { GuestRoute } from './router/guest-route';
 import { ProtectedRoute } from './router/protected-route';
 import { AuthRegisterPage } from '@/pages/auth/register/page';
+import { LoginForm } from '@/pages/auth/components/login-form';
 
 export const appRouter = createBrowserRouter([
     {
@@ -19,7 +20,7 @@ export const appRouter = createBrowserRouter([
                 children: [
                     {
                         path: 'login',
-                        element: <h1>Login</h1>,
+                        element: <LoginForm />,
                     },
                     {
                         path: 'register',
