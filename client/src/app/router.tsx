@@ -1,8 +1,9 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
 import RootLayout from './router/root-layout';
 import RootRedirect from './router/root-redirect';
 import { GuestRoute } from './router/guest-route';
 import { ProtectedRoute } from './router/protected-route';
+import { AuthRegisterPage } from '@/pages/auth/register/page';
 
 export const appRouter = createBrowserRouter([
     {
@@ -15,11 +16,46 @@ export const appRouter = createBrowserRouter([
             },
             {
                 element: <GuestRoute />,
-                children: [],
+                children: [
+                    {
+                        path: 'login',
+                        element: <h1>Login</h1>,
+                    },
+                    {
+                        path: 'register',
+                        element: <AuthRegisterPage />,
+                    },
+                ],
             },
             {
-                element: <ProtectedRoute />
-            }
+                element: <ProtectedRoute />,
+                children: [
+                    {
+                        path: 'events',
+                        element: <h1>Events</h1>,
+                    },
+                    {
+                        path: 'events/my',
+                        element: <h1>Events/my</h1>,
+                    },
+                    {
+                        path: 'events/new',
+                        element: <h1>events/new</h1>,
+                    },
+                    {
+                        path: 'events/:id',
+                        element: <h1>events/:id</h1>,
+                    },
+                    {
+                        path: 'events/:id/edit',
+                        element: <h1>events/:id/edit</h1>,
+                    },
+                ],
+            },
+            {
+                path: '*',
+                element: <Navigate to="/" replace />,
+            },
         ],
     },
 ]);
