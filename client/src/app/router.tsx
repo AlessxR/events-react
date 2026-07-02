@@ -6,6 +6,7 @@ import { ProtectedRoute } from './router/protected-route';
 import { AuthRegisterPage } from '@/pages/auth/register/page';
 import { LoginForm } from '@/pages/auth/components/login-form';
 import { EventsAllPage } from '@/pages/events/all/page';
+import { EventsNewPage } from '@/pages/events/new/page';
 
 export const appRouter = createBrowserRouter([
     {
@@ -42,7 +43,7 @@ export const appRouter = createBrowserRouter([
                     },
                     {
                         path: 'events/new',
-                        element: <h1>events/new</h1>,
+                        element: <EventsNewPage />,
                     },
                     {
                         path: 'events/:id',

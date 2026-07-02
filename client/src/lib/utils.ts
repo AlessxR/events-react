@@ -9,6 +9,8 @@ export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
 }
 
+export const DATETIME_LOCAL_INPUT_FORMAT = "yyyy-MM-dd'T'HH:mm";
+
 export function getApiErrorMessage(
     error: unknown,
     fallback = 'Что-то пошло не так...',
