@@ -18,6 +18,7 @@ type Props = {
     eventsError: string | null;
     onJoin: () => void;
     onLeave: () => void;
+    onRemove: () => void;
 };
 
 export function EventDetailsCard({
@@ -28,6 +29,7 @@ export function EventDetailsCard({
     eventsError,
     onJoin,
     onLeave,
+    onRemove,
 }: Props) {
     return (
         <>
@@ -70,6 +72,14 @@ export function EventDetailsCard({
                                 <Link to={`/events/${event.id}/edit`}>
                                     Редактировать
                                 </Link>
+                            </Button>
+                            <Button
+                                variant="destructive"
+                                size="sm"
+                                disabled={mutationLoading}
+                                onClick={() => onRemove()}
+                            >
+                                Удалить
                             </Button>
                         </>
                     ) : isJoined ? (

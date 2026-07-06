@@ -1,6 +1,6 @@
 import { useAuthStore } from '@/stores/auth-store';
 import { useEventsStore } from '@/stores/events-store';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useEventById } from '../hooks/useEventById';
 import { PageShell } from '@/components/page-shell';
 import { Button } from '@/components/ui/button';
@@ -8,12 +8,14 @@ import { EventDetailsCard } from '../components/event-details-card';
 
 export function EventDetailsPage() {
     const { id } = useParams<{ id: string }>();
+    const navigate = useNavigate();
     const user = useAuthStore((s) => s.user);
     const joinedEvents = useEventsStore((s) => s.joinedEvents);
     const joinEvent = useEventsStore((s) => s.joinEvent);
     const leaveEvent = useEventsStore((s) => s.leaveEvent);
     const mutationLoading = useEventsStore((s) => s.mutationLoading);
     const eventsError = useEventsStore((s) => s.eventsError);
+    const removeEvent = useEventsStore((s) => s.removeEvent);
 
     async function handleJoin() {
         try {
@@ -24,6 +26,19 @@ export function EventDetailsPage() {
     async function handleLeave() {
         try {
             await leaveEvent(eventId);
+        } catch (error) {}
+    }
+
+    async function handleRemove() {
+        const ok = confirm('Удалить событие?');
+
+        if (!ok) return;
+
+        try {
+            await removeEvent(eventId);
+            navigate(`/events`, {
+                replace: true,
+            });
         } catch (error) {}
     }
 
@@ -81,6 +96,9 @@ export function EventDetailsPage() {
                     }}
                     onLeave={() => {
                         handleLeave();
+                    }}
+                    onRemove={() => {
+                        handleRemove();
                     }}
                 />
             </div>
