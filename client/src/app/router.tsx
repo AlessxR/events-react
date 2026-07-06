@@ -9,6 +9,7 @@ import { EventsAllPage } from '@/pages/events/all/page';
 import { EventsNewPage } from '@/pages/events/new/page';
 import { EventDetailsPage } from '@/pages/events/details/page';
 import { EventsEditPage } from '@/pages/events/edit/page';
+import { EventsMyPage } from '@/pages/events/my/page';
 
 export const appRouter = createBrowserRouter([
     {
@@ -41,7 +42,7 @@ export const appRouter = createBrowserRouter([
                     },
                     {
                         path: 'events/my',
-                        element: <h1>Events/my</h1>,
+                        element: <EventsMyPage />,
                     },
                     {
                         path: 'events/new',
