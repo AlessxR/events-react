@@ -55,6 +55,10 @@ export function EventDetailsCard({
                         <p className="text-muted-foreground">Вместимость</p>
                         <p className="">До {event.capacity} участников</p>
                     </div>
+                    <div>
+                        <p className="text-muted-foreground">Описание</p>
+                        <p className="">{event.description}</p>
+                    </div>
                 </CardContent>
                 <CardFooter className="flex flex-wrap gap-2 border-t">
                     {isOwner ? (

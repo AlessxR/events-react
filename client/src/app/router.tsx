@@ -8,6 +8,7 @@ import { LoginForm } from '@/pages/auth/components/login-form';
 import { EventsAllPage } from '@/pages/events/all/page';
 import { EventsNewPage } from '@/pages/events/new/page';
 import { EventDetailsPage } from '@/pages/events/details/page';
+import { EventsEditPage } from '@/pages/events/edit/page';
 
 export const appRouter = createBrowserRouter([
     {
@@ -52,7 +53,7 @@ export const appRouter = createBrowserRouter([
                     },
                     {
                         path: 'events/:id/edit',
-                        element: <h1>events/:id/edit</h1>,
+                        element: <EventsEditPage />,
                     },
                 ],
             },
